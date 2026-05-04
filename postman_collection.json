@@ -1,0 +1,288 @@
+{
+  "info": {
+    "_postman_id": "5fdcbbb6-6bdb-4b71-9cf0-a95698ddcb58",
+    "name": "Tech Challenge 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53923408",
+    "_collection_link": "https://go.postman.co/collection/53923408-5fdcbbb6-6bdb-4b71-9cf0-a95698ddcb58?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "usuarios",
+      "item": [
+        {
+          "name": "GET usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios?page=1&size=10",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET usuarios?nome=Admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios?nome=Admin",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "Admin"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET usuarios/id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/1",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST usuarios",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Mari Natri\",\n  \"email\": \"mariana@email.com\",\n  \"login\": \"marinastri\",\n  \"senha\": \"senha123\",\n  \"tipo\": \"CLIENTE\",\n  \"endereco\": {\n    \"rua\": \"Rua Amador Bueno\",\n    \"numero\": \"999\",\n    \"cidade\": \"São Roque\",\n    \"estado\": \"SP\",\n    \"cep\": \"18130-100\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST usuarios duplicated email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n        \"nome\": \"Admin Restaurante 2\",\n        \"email\": \"admin@restaurante.com\",\n        \"login\": \"admin\",\n        \"senha\": \"admin123\",\n        \"tipo\": \"DONO_RESTAURANTE\",\n        \"dataUltimaAlteracao\": \"2026-05-04T21:23:43.567511\",\n        \"endereco\": {\n            \"rua\": \"Rua dos Restaurantes\",\n            \"numero\": \"100\",\n            \"cidade\": \"São Paulo\",\n            \"estado\": \"SP\",\n            \"cep\": \"01310-100\"\n        }\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH usuarios/id/senha",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senhaAtual\": \"senha123\",\n  \"novaSenha\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/3/senha",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "3",
+                "senha"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT usuarios",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Michel Gracia Santos\",\n  \"email\": \"michel@email.com\",\n  \"login\": \"michelgracia\",\n  \"tipo\": \"CLIENTE\",\n  \"endereco\": {\n    \"rua\": \"Rua Amador Bueno\",\n    \"numero\": \"999\",\n    \"cidade\": \"São Roque\",\n    \"estado\": \"SP\",\n    \"cep\": \"18130-100\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/3",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT usuarios missing field tipo",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Michel Gracia\",\n  \"email\": \"michel@email.com\",\n  \"login\": \"michelgracia\",\n  \"endereco\": {\n    \"rua\": \"Rua Amador Bueno\",\n    \"numero\": \"999\",\n    \"cidade\": \"São Roque\",\n    \"estado\": \"SP\",\n    \"cep\": \"18130-100\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/3",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST usuarios/login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/login",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST usuarios/login fail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"admin999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/v1/usuarios/login",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "v1",
+                "usuarios",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "localhost",
+      "value": ""
+    }
+  ]
+}
