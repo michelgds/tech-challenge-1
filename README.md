@@ -140,10 +140,52 @@ curl -X POST http://localhost:8080/v1/usuarios \
 curl "http://localhost:8080/v1/usuarios?page=1&size=10"
 ```
 
+**Resposta:**
+```json
+[
+  {
+    "id": 1,
+    "nome": "João Silva",
+    "email": "joao@email.com",
+    "login": "joao123",
+    "tipo": "CLIENTE",
+    "dataUltimaAlteracao": "2026-05-04T10:00:00",
+    "endereco": {
+      "rua": "Rua das Flores",
+      "numero": "123",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "cep": "01310-100"
+    }
+  }
+]
+```
+
 #### Buscar por nome
 ```bash
 curl "http://localhost:8080/v1/usuarios?nome=João"
 ```
+
+#### Atualizar usuário
+```bash
+curl -X PUT http://localhost:8080/v1/usuarios/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nome": "João Silva Atualizado",
+    "email": "joao.novo@email.com",
+    "login": "joao123",
+    "tipo": "CLIENTE",
+    "endereco": {
+      "rua": "Avenida Paulista",
+      "numero": "1000",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "cep": "01311-100"
+    }
+  }'
+```
+
+> ⚠️ **Nota:** Tentativas de enviar `"senha"` neste endpoint resultarão em erro 400.
 
 #### Trocar senha
 ```bash
@@ -161,7 +203,6 @@ curl -X POST http://localhost:8080/v1/usuarios/login \
 
 ---
 
-## ⚠️ Tratamento de erros
 
 Todos os erros seguem o padrão **RFC 7807 (ProblemDetail)**, nativo do Spring 6+:
 

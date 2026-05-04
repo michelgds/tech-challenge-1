@@ -1,5 +1,6 @@
 package br.com.fiap.usuarios.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -14,6 +15,7 @@ public class Usuario {
     private String nome;
     private String email;
     private String login;
+    @JsonIgnore
     private String senha;
     private String tipo;
     private LocalDateTime dataUltimaAlteracao;
