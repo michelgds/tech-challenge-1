@@ -185,8 +185,6 @@ curl -X PUT http://localhost:8080/v1/usuarios/1 \
   }'
 ```
 
-> ⚠️ **Nota:** Tentativas de enviar `"senha"` neste endpoint resultarão em erro 400.
-
 #### Trocar senha
 ```bash
 curl -X PATCH http://localhost:8080/v1/usuarios/1/senha \
